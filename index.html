@@ -34,7 +34,7 @@
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
         <script src="js/leaflet.photon.js"></script>
-        <script src="data/_10___v6_2.js"></script>
+        <script src="data/_10___v9_2.js"></script>
         <script>
         var highlightLayer;
         function highlightFeature(e) {
@@ -169,7 +169,7 @@
             maxNativeZoom: 19
         });
         layer_OSMStandard_1;
-        function pop__10___v6_2(feature, layer) {
+        function pop__10___v9_2(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     for (var i in e.target._eventParents) {
@@ -197,6 +197,10 @@
                         <th scope="row">Описание</th>\
                         <td>' + (feature.properties['Описание'] !== null ? autolinker.link(String(feature.properties['Описание']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
+                    <tr>\
+                        <th scope="row">Фото</th>\
+                        <td>' + (feature.properties['Фото'] !== null ? autolinker.link(String(feature.properties['Фото']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
 			layer.on('popupopen', function(e) {
@@ -205,15 +209,15 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style__10___v6_2_0(feature) {
+        function style__10___v9_2_0(feature) {
             switch(String(feature.properties['Тип'])) {
                 case 'ветровой нагон':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -221,11 +225,11 @@
                     break;
                 case 'вулкан':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -233,11 +237,11 @@
                     break;
                 case 'выветривание, абразия':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -245,11 +249,11 @@
                     break;
                 case 'гололедно-изморозевое отложение':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -257,11 +261,11 @@
                     break;
                 case 'землетрясение':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -269,11 +273,11 @@
                     break;
                 case 'Интенсивный дрейф льда':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -281,11 +285,11 @@
                     break;
                 case 'карст':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -293,11 +297,11 @@
                     break;
                 case 'кислотный дождь':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -305,11 +309,11 @@
                     break;
                 case 'крупный град':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -317,11 +321,11 @@
                     break;
                 case 'лавины':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -329,11 +333,11 @@
                     break;
                 case 'навалы льда':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -341,11 +345,11 @@
                     break;
                 case 'наводнение':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -353,11 +357,11 @@
                     break;
                 case 'наледи':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -365,11 +369,11 @@
                     break;
                 case 'низкая межень':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -377,11 +381,11 @@
                     break;
                 case 'обледенение судов':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -389,11 +393,11 @@
                     break;
                 case 'опасное появление льда':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [19.0, 19.0]
         }),
                 interactive: true,
@@ -401,11 +405,11 @@
                     break;
                 case 'Опасность отрыва льда':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -413,11 +417,11 @@
                     break;
                 case 'осадка грунта':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -425,11 +429,11 @@
                     break;
                 case 'очень сильный дождь':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -437,11 +441,11 @@
                     break;
                 case 'очень сильный снег':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -449,11 +453,11 @@
                     break;
                 case 'Переувлажнение почвы':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -461,11 +465,11 @@
                     break;
                 case 'природные пожары':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -473,11 +477,11 @@
                     break;
                 case 'продолжительные сильные дожди':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -485,11 +489,11 @@
                     break;
                 case 'раннее ледообразование':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -497,11 +501,11 @@
                     break;
                 case 'сели':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -509,11 +513,11 @@
                     break;
                 case 'сжатие льда':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -521,11 +525,11 @@
                     break;
                 case 'сильный ветер':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -533,11 +537,11 @@
                     break;
                 case 'сильный ливень':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -545,11 +549,11 @@
                     break;
                 case 'сильный туман':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -557,11 +561,11 @@
                     break;
                 case 'смог':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -569,11 +573,11 @@
                     break;
                 case 'цунами':
                     return {
-                pane: 'pane__10___v6_2',
+                pane: 'pane__10___v9_2',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/_10___v6_2.svg',
+            iconUrl: 'markers/_10___v9_2.svg',
             iconSize: [26.599999999999998, 26.599999999999998]
         }),
                 interactive: true,
@@ -581,30 +585,30 @@
                     break;
             }
         }
-        map.createPane('pane__10___v6_2');
-        map.getPane('pane__10___v6_2').style.zIndex = 402;
-        map.getPane('pane__10___v6_2').style['mix-blend-mode'] = 'normal';
-        var layer__10___v6_2 = new L.geoJson(json__10___v6_2, {
+        map.createPane('pane__10___v9_2');
+        map.getPane('pane__10___v9_2').style.zIndex = 402;
+        map.getPane('pane__10___v9_2').style['mix-blend-mode'] = 'normal';
+        var layer__10___v9_2 = new L.geoJson(json__10___v9_2, {
             attribution: '',
             interactive: true,
-            dataVar: 'json__10___v6_2',
-            layerName: 'layer__10___v6_2',
-            pane: 'pane__10___v6_2',
-            onEachFeature: pop__10___v6_2,
+            dataVar: 'json__10___v9_2',
+            layerName: 'layer__10___v9_2',
+            pane: 'pane__10___v9_2',
+            onEachFeature: pop__10___v9_2,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.marker(latlng, style__10___v6_2_0(feature));
+                return L.marker(latlng, style__10___v9_2_0(feature));
             },
         });
-        bounds_group.addLayer(layer__10___v6_2);
-        map.addLayer(layer__10___v6_2);
+        bounds_group.addLayer(layer__10___v9_2);
+        map.addLayer(layer__10___v9_2);
         var overlaysTree = [
-            {label: 'данные_10_дек_разведённые_v6<br /><table><tr><td style="text-align: center;"><img src="legend/_10___v6_2_ветровойнагон0.png" /></td><td>ветровой нагон</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_вулкан1.png" /></td><td>вулкан</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_выветриваниеабразия2.png" /></td><td>выветривание, абразия</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_гололедноизморозевоеотложение3.png" /></td><td>гололедно-изморозевое отложение</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_землетрясение4.png" /></td><td>землетрясение</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_Интенсивныйдрейфльда5.png" /></td><td>Интенсивный дрейф льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_карст6.png" /></td><td>карст</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_кислотныйдождь7.png" /></td><td>кислотный дождь</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_крупныйград8.png" /></td><td>крупный град</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_лавины9.png" /></td><td>лавины</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_навалыльда10.png" /></td><td>навалы льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_наводнение11.png" /></td><td>наводнение</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_наледи12.png" /></td><td>наледи</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_низкаямежень13.png" /></td><td>низкая межень</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_обледенениесудов14.png" /></td><td>обледенение судов</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_опасноепоявлениельда15.png" /></td><td>опасное появление льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_Опасностьотрывальда16.png" /></td><td>Опасность отрыва льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_осадкагрунта17.png" /></td><td>осадка грунта</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_оченьсильныйдождь18.png" /></td><td>очень сильный дождь</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_оченьсильныйснег19.png" /></td><td>очень сильный снег</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_Переувлажнениепочвы20.png" /></td><td>Переувлажнение почвы</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_природныепожары21.png" /></td><td>природные пожары</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_продолжительныесильныедожди22.png" /></td><td>продолжительные сильные дожди</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_раннееледообразование23.png" /></td><td>раннее ледообразование</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_сели24.png" /></td><td>сели</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_сжатиельда25.png" /></td><td>сжатие льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_сильныйветер26.png" /></td><td>сильный ветер</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_сильныйливень27.png" /></td><td>сильный ливень</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_сильныйтуман28.png" /></td><td>сильный туман</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_смог29.png" /></td><td>смог</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v6_2_цунами30.png" /></td><td>цунами</td></tr></table>', layer: layer__10___v6_2},
+            {label: 'данные_10_дек_разведённые_v9<br /><table><tr><td style="text-align: center;"><img src="legend/_10___v9_2_ветровойнагон0.png" /></td><td>ветровой нагон</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_вулкан1.png" /></td><td>вулкан</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_выветриваниеабразия2.png" /></td><td>выветривание, абразия</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_гололедноизморозевоеотложение3.png" /></td><td>гололедно-изморозевое отложение</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_землетрясение4.png" /></td><td>землетрясение</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_Интенсивныйдрейфльда5.png" /></td><td>Интенсивный дрейф льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_карст6.png" /></td><td>карст</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_кислотныйдождь7.png" /></td><td>кислотный дождь</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_крупныйград8.png" /></td><td>крупный град</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_лавины9.png" /></td><td>лавины</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_навалыльда10.png" /></td><td>навалы льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_наводнение11.png" /></td><td>наводнение</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_наледи12.png" /></td><td>наледи</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_низкаямежень13.png" /></td><td>низкая межень</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_обледенениесудов14.png" /></td><td>обледенение судов</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_опасноепоявлениельда15.png" /></td><td>опасное появление льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_Опасностьотрывальда16.png" /></td><td>Опасность отрыва льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_осадкагрунта17.png" /></td><td>осадка грунта</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_оченьсильныйдождь18.png" /></td><td>очень сильный дождь</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_оченьсильныйснег19.png" /></td><td>очень сильный снег</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_Переувлажнениепочвы20.png" /></td><td>Переувлажнение почвы</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_природныепожары21.png" /></td><td>природные пожары</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_продолжительныесильныедожди22.png" /></td><td>продолжительные сильные дожди</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_раннееледообразование23.png" /></td><td>раннее ледообразование</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_сели24.png" /></td><td>сели</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_сжатиельда25.png" /></td><td>сжатие льда</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_сильныйветер26.png" /></td><td>сильный ветер</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_сильныйливень27.png" /></td><td>сильный ливень</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_сильныйтуман28.png" /></td><td>сильный туман</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_смог29.png" /></td><td>смог</td></tr><tr><td style="text-align: center;"><img src="legend/_10___v9_2_цунами30.png" /></td><td>цунами</td></tr></table>', layer: layer__10___v9_2},
             {label: "OSM Standard", layer: layer_OSMStandard_1, radioGroup: 'bm' },
-            {label: "Yandex Satellite", layer: layer_YandexSatellite_0},]
+            {label: "Yandex Satellite", layer: layer_YandexSatellite_0, radioGroup: 'bm' },]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
