@@ -1,7 +1,7 @@
 /* qgis2web custom JavaScript. Loaded after the generated map scripts. */
 
 (function () {
-  /* ---------- 1. Стили попапа: рамка, прокрутка, фото ---------- */
+  /* ---------- 1. Стили попапа ---------- */
   var css = document.createElement("style");
   css.textContent = [
     ".leaflet-popup-content-wrapper { width: 340px; max-width: 90vw; }",
@@ -11,7 +11,7 @@
   ].join("\n");
   document.head.appendChild(css);
 
-  /* ---------- 2. Привязка значков точек к картинкам из legend ---------- */
+  /* ---------- 2. Значки точек из legend ---------- */
   var LAYER_PREFIX = "_16___v15_2_";
   var MAX_NUM = 45;
 
@@ -58,14 +58,7 @@
     }
   }
 
-  var pending = TYPES.length;
-  function checkReady() {
-    if (--pending > 0) return;
-    console.log("[custom] найдены значки для типов:", Object.keys(ICON_URLS));
-    var missing = TYPES.filter(function (t) { return !ICON_URLS[t]; });
-    if (missing.length) { console.log("[custom] нет картинок у типов:", missing); }
-    applyIcons();
-  }
+  var ALL_MARKERS = [];
 
   function applyIcons() {
     var mapObj = window.map || window.map1;
@@ -73,8 +66,11 @@
     mapObj.eachLayer(function (layer) {
       if (!layer.eachLayer) return;
       layer.eachLayer(function (m) {
-        var t = m.feature && m.feature.properties && m.feature.properties["Тип"];
-        if (t && ICON_URLS[t]) {
+        var props = m.feature && m.feature.properties;
+        var t = props && props["Тип"];
+        if (!t) return;
+        ALL_MARKERS.push({ m: m, type: t, top: props["Топ"] === "да", parent: layer, onMap: true });
+        if (ICON_URLS[t] && m.setIcon) {
           m.setIcon(L.icon({
             iconUrl: ICON_URLS[t],
             iconSize: [24, 24],
@@ -84,15 +80,91 @@
         }
       });
     });
+    initFilterPanel();
   }
 
-  /* ---------- 3. Подстраховка для фото: если не грузится — аккуратная надпись ---------- */
-  document.addEventListener("error", function (e) {
-    var el = e.target;
-    if (el && el.tagName === "IMG" && el.closest && el.closest(".leaflet-popup-content")) {
-      el.outerHTML = '<i style="color:#888">фото недоступно</i>';
-    }
-  }, true);
+  var pending = TYPES.length;
+  function checkReady() {
+    if (--pending > 0) return;
+    var missing = TYPES.filter(function (t) { return !ICON_URLS[t]; });
+    if (missing.length) { console.log("[custom] нет картинок у типов:", missing); }
+    applyIcons();
+  }
+
+  /* ---------- 3. Фильтр по типам и топу ---------- */
+  var topOnly = false;
+  var typeState = {};
+
+  function applyFilter() {
+    ALL_MARKERS.forEach(function (item) {
+      var show = typeState[item.type] !== false && (!topOnly || item.top);
+      if (show && !item.onMap) { item.parent.addLayer(item.m); item.onMap = true; }
+      else if (!show && item.onMap) { item.m.remove(); item.onMap = false; }
+    });
+  }
+
+  function initFilterPanel() {
+    if (!ALL_MARKERS.length) return;
+
+    var stats = {};
+    ALL_MARKERS.forEach(function (i) {
+      if (!stats[i.type]) { stats[i.type] = { total: 0, top: 0 }; }
+      stats[i.type].total++;
+      if (i.top) { stats[i.type].top++; }
+    });
+
+    var list = Object.keys(stats).sort(function (a, b) { return a.localeCompare(b, "ru"); });
+    list.forEach(function (t) { typeState[t] = true; });
+
+    var panel = document.createElement("div");
+    panel.style.cssText = "position:absolute; left:10px; bottom:30px; z-index:1000;" +
+      "background:#fff; border:1px solid #bbb; border-radius:4px; padding:8px 10px;" +
+      "font:12px sans-serif; max-height:45vh; overflow-y:auto; width:230px;" +
+      "box-shadow:0 1px 4px rgba(0,0,0,.3);";
+    panel.innerHTML = '<div style="font-weight:bold; margin-bottom:6px;">Фильтр событий</div>' +
+      '<label style="display:block; margin-bottom:6px;"><input type="checkbox" id="cff-top"> Только топ-события</label>';
+
+    var listDiv = document.createElement("div");
+    list.forEach(function (t) {
+      var lbl = document.createElement("label");
+      lbl.style.cssText = "display:flex; align-items:center; margin:1px 0; cursor:pointer;";
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = true;
+      cb.onchange = function () { typeState[t] = cb.checked; applyFilter(); };
+      var span = document.createElement("span");
+      span.textContent = t + " (" + stats[t].top + "/" + stats[t].total + ")";
+      lbl.appendChild(cb); lbl.appendChild(span);
+      listDiv.appendChild(lbl);
+    });
+    panel.appendChild(listDiv);
+
+    var btnRow = document.createElement("div");
+    btnRow.style.cssText = "margin-top:6px;";
+    var bAll = document.createElement("button");
+    bAll.type = "button"; bAll.textContent = "Все";
+    bAll.style.cssText = "margin-right:4px; cursor:pointer;";
+    bAll.onclick = function () {
+      listDiv.querySelectorAll("input").forEach(function (cb) { cb.checked = true; });
+      list.forEach(function (t) { typeState[t] = true; });
+      applyFilter();
+    };
+    var bNone = document.createElement("button");
+    bNone.type = "button"; bNone.textContent = "Снять все";
+    bNone.style.cssText = "cursor:pointer;";
+    bNone.onclick = function () {
+      listDiv.querySelectorAll("input").forEach(function (cb) { cb.checked = false; });
+      list.forEach(function (t) { typeState[t] = false; });
+      applyFilter();
+    };
+    btnRow.appendChild(bAll); btnRow.appendChild(bNone);
+    panel.appendChild(btnRow);
+
+    document.body.appendChild(panel);
+
+    panel.querySelector("#cff-top").onchange = function () {
+      topOnly = this.checked; applyFilter();
+    };
+  }
 
   TYPES.forEach(findIcon);
 })();
