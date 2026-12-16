@@ -91,16 +91,25 @@
     applyIcons();
   }
 
-  /* ---------- 3. Фильтр по типам и топу ---------- */
+  /* ---------- 3. Фильтр: топ перекрывает типы ---------- */
   var topOnly = false;
   var typeState = {};
+  var statusEl = null;
 
   function applyFilter() {
+    var visible = 0;
     ALL_MARKERS.forEach(function (item) {
-      var show = typeState[item.type] !== false && (!topOnly || item.top);
-      if (show && !item.onMap) { item.parent.addLayer(item.m); item.onMap = true; }
-      else if (!show && item.onMap) { item.m.remove(); item.onMap = false; }
+      /* «Только топ» показывает топ-события ВСЕХ типов, выбор типов не учитывается */
+      var show = topOnly ? item.top : (typeState[item.type] !== false);
+      try {
+        if (show && !item.onMap) { item.parent.addLayer(item.m); item.onMap = true; }
+        else if (!show && item.onMap) { item.m.remove(); item.onMap = false; }
+      } catch (e) { console.warn("[custom] фильтр:", e); }
+      if (show) visible++;
     });
+    if (statusEl) {
+      statusEl.textContent = "Показано: " + visible + " из " + ALL_MARKERS.length;
+    }
   }
 
   function initFilterPanel() {
@@ -122,7 +131,11 @@
       "font:12px sans-serif; max-height:45vh; overflow-y:auto; width:230px;" +
       "box-shadow:0 1px 4px rgba(0,0,0,.3);";
     panel.innerHTML = '<div style="font-weight:bold; margin-bottom:6px;">Фильтр событий</div>' +
-      '<label style="display:block; margin-bottom:6px;"><input type="checkbox" id="cff-top"> Только топ-события</label>';
+      '<label style="display:block; margin-bottom:4px; cursor:pointer;">' +
+      '<input type="checkbox" id="cff-top"> Только топ-события (всех типов)</label>' +
+      '<div id="cff-status" style="color:#666; margin-bottom:6px;"></div>';
+
+    statusEl = panel.querySelector("#cff-status");
 
     var listDiv = document.createElement("div");
     list.forEach(function (t) {
@@ -164,6 +177,8 @@
     panel.querySelector("#cff-top").onchange = function () {
       topOnly = this.checked; applyFilter();
     };
+
+    applyFilter();
   }
 
   TYPES.forEach(findIcon);
