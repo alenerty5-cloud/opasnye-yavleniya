@@ -1,52 +1,38 @@
 /* qgis2web custom JavaScript. Loaded after the generated map scripts. */
-/* Привязка значков точек к картинкам из папки legend (значки из QGIS). */
 
 (function () {
-  var LAYER_PREFIX = "_16___v15_2_";   // имя слоя из экспорта
-  var MAX_NUM = 45;                    // диапазон поиска номера картинки
+  /* ---------- 1. Стили попапа: рамка, прокрутка, фото ---------- */
+  var css = document.createElement("style");
+  css.textContent = [
+    ".leaflet-popup-content-wrapper { width: 340px; max-width: 90vw; }",
+    ".leaflet-popup-content { margin: 10px 12px !important; max-height: 320px; overflow-y: auto; font-size: 12px; }",
+    ".leaflet-popup-content td { word-break: break-word; padding: 2px 4px; vertical-align: top; }",
+    ".leaflet-popup-content img { max-width: 100% !important; width: auto !important; height: auto !important; }"
+  ].join("\n");
+  document.head.appendChild(css);
+
+  /* ---------- 2. Привязка значков точек к картинкам из legend ---------- */
+  var LAYER_PREFIX = "_16___v15_2_";
+  var MAX_NUM = 45;
 
   var TYPES = [
-    "ветровой нагон",
-    "вулкан",
-    "выветривание, абразия",
-    "гололедно-изморозевое отложение",
-    "землетрясение",
-    "Интенсивный дрейф льда",
-    "карст",
-    "кислотный дождь",
-    "крупный град",
-    "лавины",
-    "навалы льда",
-    "наводнение",
-    "наледи",
-    "низкая межень",
-    "опасное появление льда",
-    "Опасность отрыва льда",
-    "осадка грунта",
-    "очень сильный дождь",
-    "очень сильный снег",
-    "Переувлажнение почвы",
-    "продолжительные сильные дожди",
-    "раннее ледообразование",
-    "сели",
-    "сильный ветер",
-    "сильный ливень",
-    "сильный туман",
-    "сжатие льда",
-    "смог",
-    "ураганы",
-    "бури",
-    "смерчи",
-    "цунами",
-    "природные пожары"
+    "ветровой нагон", "вулкан", "выветривание, абразия",
+    "гололедно-изморозевое отложение", "землетрясение",
+    "Интенсивный дрейф льда", "карст", "кислотный дождь",
+    "крупный град", "лавины", "навалы льда", "наводнение",
+    "наледи", "низкая межень", "опасное появление льда",
+    "Опасность отрыва льда", "осадка грунта", "очень сильный дождь",
+    "очень сильный снег", "Переувлажнение почвы",
+    "продолжительные сильные дожди", "раннее ледообразование",
+    "сели", "сильный ветер", "сильный ливень", "сильный туман",
+    "сжатие льда", "смог", "ураганы", "бури", "смерчи",
+    "цунами", "природные пожары"
   ];
 
-  // нормализация имени типа так же, как qgis2web делал это для файлов
   function norm(s) { return s.replace(/[\s,.\-—]+/g, ""); }
 
   var ICON_URLS = {};
 
-  // ищем файл вида legend/_16___v15_2_<тип><номер>.png, первый найденный номер
   function findIcon(type) {
     var base = "legend/" + LAYER_PREFIX + encodeURIComponent(norm(type));
     var remaining = MAX_NUM + 1;
@@ -54,9 +40,7 @@
 
     function done() {
       if (--remaining === 0) {
-        if (best !== null) {
-          ICON_URLS[type] = base + best + ".png";
-        }
+        if (best !== null) { ICON_URLS[type] = base + best + ".png"; }
         checkReady();
       }
     }
@@ -78,6 +62,8 @@
   function checkReady() {
     if (--pending > 0) return;
     console.log("[custom] найдены значки для типов:", Object.keys(ICON_URLS));
+    var missing = TYPES.filter(function (t) { return !ICON_URLS[t]; });
+    if (missing.length) { console.log("[custom] нет картинок у типов:", missing); }
     applyIcons();
   }
 
@@ -99,6 +85,14 @@
       });
     });
   }
+
+  /* ---------- 3. Подстраховка для фото: если не грузится — аккуратная надпись ---------- */
+  document.addEventListener("error", function (e) {
+    var el = e.target;
+    if (el && el.tagName === "IMG" && el.closest && el.closest(".leaflet-popup-content")) {
+      el.outerHTML = '<i style="color:#888">фото недоступно</i>';
+    }
+  }, true);
 
   TYPES.forEach(findIcon);
 })();
