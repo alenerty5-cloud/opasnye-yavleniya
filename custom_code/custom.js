@@ -69,7 +69,7 @@
         var props = m.feature && m.feature.properties;
         var t = props && props["Тип"];
         if (!t) return;
-        ALL_MARKERS.push({ m: m, type: t, top: props["Топ"] === "да", parent: layer, onMap: true });
+        ALL_MARKERS.push({ m: m, type: t, top: props["Топ"] === "да", visible: true });
         if (ICON_URLS[t] && m.setIcon) {
           m.setIcon(L.icon({
             iconUrl: ICON_URLS[t],
@@ -91,20 +91,32 @@
     applyIcons();
   }
 
-  /* ---------- 3. Фильтр: топ перекрывает типы ---------- */
+  /* ---------- 3. Фильтр: показ через прозрачность, без remove/add ---------- */
   var topOnly = false;
   var typeState = {};
   var statusEl = null;
 
+  function setItemVisible(item, show) {
+    if (item.visible === show) return;
+    var m = item.m;
+    try {
+      if (m.setOpacity) { m.setOpacity(show ? 1 : 0); }
+      if (m.setStyle) { m.setStyle({ opacity: show ? 1 : 0, fillOpacity: show ? 1 : 0 }); }
+      /* у скрытых отбираем попап, чтобы «невидимые» точки не открывались по клику */
+      if (show) {
+        if (item.popupObj && !m.getPopup()) { m.bindPopup(item.popupObj); }
+      } else {
+        if (m.getPopup()) { item.popupObj = m.getPopup(); m.unbindPopup(); }
+      }
+      item.visible = show;
+    } catch (e) { console.warn("[custom] видимость:", e); }
+  }
+
   function applyFilter() {
     var visible = 0;
     ALL_MARKERS.forEach(function (item) {
-      /* «Только топ» показывает топ-события ВСЕХ типов, выбор типов не учитывается */
       var show = topOnly ? item.top : (typeState[item.type] !== false);
-      try {
-        if (show && !item.onMap) { item.parent.addLayer(item.m); item.onMap = true; }
-        else if (!show && item.onMap) { item.m.remove(); item.onMap = false; }
-      } catch (e) { console.warn("[custom] фильтр:", e); }
+      setItemVisible(item, show);
       if (show) visible++;
     });
     if (statusEl) {
